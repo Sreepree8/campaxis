@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>CAMPAXIS – Teacher</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body onload="lockTeacherUI()">
+
+<h2>Teacher Dashboard</h2>
+
+<!-- ================= TEACHER LOGIN & REGISTRATION ================= -->
+<div class="flex-row" style="display:flex; gap:20px;">
+
+
+  <!-- TEACHER LOGIN -->
+  <div class="card" style="flex:1;">
+    <h3>Teacher Login</h3>
+
+    <input id="teacherLoginId" placeholder="Teacher ID">
+    <input id="teacherLoginPassword" type="password" placeholder="Password">
+
+    <button onclick="teacherLogin()">Login</button>
+    <p id="teacherLoginMsg"></p>
+  </div>
+
+  <!-- TEACHER REGISTRATION -->
+  <div class="card" style="flex:1;">
+    <h3>New Teacher Registration</h3>
+
+    <input id="teacherId" placeholder="Teacher ID">
+    <input id="teacherName" placeholder="Teacher Name">
+    <input id="teacherDept" placeholder="Department">
+    <input id="teacherRole" placeholder="Designation / Role">
+
+    <h4>Emergency & Medical</h4>
+    <input id="teacherEmergency" placeholder="Emergency Contact">
+    <input id="teacherBlood" placeholder="Blood Group">
+    <textarea id="teacherMedical" placeholder="Medical Notes (Optional)"></textarea>
+
+    <input id="teacherPassword" type="password" placeholder="Set Password">
+
+    <button onclick="teacherRegister()">Register</button>
+  </div>
+
+</div>
+
+<!-- ================= TEACHER PROFILE HEADER ================= -->
+<div class="card" id="teacherHeader" style="display:none;">
+  <h3>
+    Teacher Profile
+    <span style="float:right; cursor:pointer;"
+          onclick="toggleTeacherDetails()">▼</span>
+  </h3>
+
+  <p id="basicTeacherInfo"></p>
+
+  <div id="teacherExtraDetails" style="display:none;">
+    <hr>
+    <p id="teacherEmergencyInfo"></p>
+  </div>
+</div>
+
+<!-- ================= STUDENT MANAGEMENT ================= -->
+<div class="card" id="studentManagement" style="display:none;">
+  <h3>Registered Students</h3>
+  <button onclick="loadAllStudents()">Load Students</button>
+  <div id="studentList"></div>
+</div>
+
+
+<!-- ================= ATTENDANCE MANAGEMENT ================= -->
+<div class="card" id="teacherAttendanceSection" style="display:none;">
+  <h3>Attendance Management</h3>
+
+  <input id="attRegNo" placeholder="Student Register Number">
+  <input id="attDate" type="date">
+  <select id="attStatus">
+    <option value="Present">Present</option>
+    <option value="Absent">Absent</option>
+  </select>
+
+  <button onclick="addAttendance()">Add Attendance</button>
+  <button onclick="viewAttendanceTeacher()">View Attendance</button>
+  <button onclick="generateAttendanceForm()">Generate Attendance Form</button>
+
+
+  <pre id="attendanceViewTeacher"></pre>
+</div>
+
+<!-- ================= ACTIVITY POINTS ================= -->
+<div class="card" id="teacherActivitySection" style="display:none;">
+  <h3>Activity Points</h3>
+
+  <input id="actRegNo" placeholder="Student Register Number">
+  <input id="actName" placeholder="Activity Name">
+  <input id="actPoints" type="number" placeholder="Points">
+
+  <button onclick="addActivity()">Add Activity</button>
+  <button onclick="viewActivityTeacher()">View Activities</button>
+  
+
+  <pre id="activityViewTeacher"></pre>
+</div>
+
+<script src="js/campaccess.js"></script>
+</body>
+</html>
+

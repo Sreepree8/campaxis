@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CAMPAXIS – Student</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body onload="lockStudentUI()">
+
+<h2>Student Dashboard</h2>
+
+<!-- ===== STUDENT LOGIN & REGISTRATION ===== -->
+<div class="flex-row" style="display:flex; gap:20px;">
+
+
+  <!-- LOGIN -->
+  <div class="card" style="flex:1;">
+    <h3>Student Login</h3>
+
+    <input id="loginRegNo" placeholder="Register Number">
+    <input id="loginPassword" type="password" placeholder="Password">
+
+    <button onclick="studentLogin()">Login</button>
+    <p id="loginMsg"></p>
+</div>
+<!-- ===== STRESS BUSTER GAME : CALM FOCUS CHALLENGE ===== -->
+<div class="card" id="stressGame">
+  <h3>Stress Buster Game – Calm Focus Challenge</h3>
+
+  <p>
+    <strong>Purpose:</strong> Improve focus and calm the mind.<br>
+    <strong>Tip:</strong> Breathe slowly and focus only on the target.<br>
+    <strong>Rules & Conditions:</strong><br>
+  • Select a difficulty mode<br>
+  • Complete the target count within time<br>
+  • Keyboard or mouse input allowed<br>
+  • Game ends automatically after success or timeout
+</p>
+
+
+  <label>Select Mode:</label>
+ <select id="focusMode">
+  <option value="easy">Easy (10 targets / 10 sec)</option>
+  <option value="medium">Medium (15 targets / 20 sec)</option>
+  <option value="hard">Hard (20 targets / 25 sec)</option>
+</select>
+
+
+  <h2 id="focusTarget">–</h2>
+
+  <p id="focusStatus">Score: 0 | Time: 0</p>
+
+  <div id="focusButtons"
+       style="display:grid;grid-template-columns:repeat(6,50px);gap:6px;">
+  </div>
+
+  <br>
+  <button onclick="startCalmFocusGame()">Start Game</button>
+</div></div>
+  
+  
+
+  <!-- REGISTRATION -->
+  <div class="card" style="flex:1;">
+    <h3>New Student? Register Here</h3>
+
+    <h4>Academic Details</h4>
+    <input id="regNo" placeholder="Register Number">
+    <input id="stuName" placeholder="Student Name">
+    <input id="stuDept" placeholder="Department">
+    <input id="stuSem" placeholder="Semester">
+    <input id="stuGroup" placeholder="Group / Batch">
+
+    <h4>Personal Details</h4>
+    <input id="fatherName" placeholder="Father Name">
+    <input id="motherName" placeholder="Mother Name">
+    <input id="parentName" placeholder="Parent / Guardian Name">
+    <textarea id="personalNotes" placeholder="Personal Notes (Optional)"></textarea>
+
+    <h4>Address Details</h4>
+    <textarea id="addressLine" placeholder="Address Line"></textarea>
+    <input id="district" placeholder="District">
+    <input id="state" placeholder="State">
+    <input id="pinCode" placeholder="PIN Code">
+
+    <h4>Emergency & Medical</h4>
+    <input id="parentContact" placeholder="Emergency Contact (Required)">
+    <input id="bloodGroup" placeholder="Blood Group (Required)">
+    <textarea id="medicalNotes" placeholder="Medical Notes (Optional)"></textarea>
+    <input id="bodyMarks" placeholder="Body / Identification Marks (Optional)">
+
+    <input id="password" type="password" placeholder="Set Password">
+
+    <button onclick="studentRegister()">Register</button>
+  </div>
+
+</div>
+
+<!-- ===== STUDENT PROFILE HEADER (AFTER LOGIN) ===== -->
+<div class="card" id="studentHeader" style="display:none;">
+
+  <h3>Student Profile</h3>
+
+  <!-- Always visible -->
+  <p id="basicStudentInfo"></p>
+
+  <!-- Tabs -->
+  <div style="display:flex; gap:10px;">
+    <button onclick="toggleStudentSection('personal')">Personal</button>
+    <button onclick="toggleStudentSection('address')">Address</button>
+    <button onclick="toggleStudentSection('emergency')">Emergency</button>
+  </div>
+
+  <!-- Sections -->
+  <div id="studentPersonalBox" style="display:none;">
+    <h4>Personal Details</h4>
+    <p id="studentPersonalInfo"></p>
+  </div>
+
+  <div id="studentAddressBox" style="display:none;">
+    <h4>Address Details</h4>
+    <p id="studentAddressInfo"></p>
+  </div>
+
+  <div id="studentEmergencyBox" style="display:none;">
+    <h4>Emergency & Medical</h4>
+    <p id="studentEmergencyInfo"></p>
+  </div>
+
+</div>
+
+
+<!-- ATTENDANCE (LOCKED) -->
+<div class="card" id="attendanceSection" style="display:none;">
+  <h3>Attendance</h3>
+  <button onclick="viewAttendance()">View Attendance</button>
+  <pre id="attendanceView"></pre>
+</div>
+
+<!-- ACTIVITY POINTS (LOCKED) -->
+<div class="card" id="activitySection" style="display:none;">
+  <h3>Activity Points</h3>
+  <button onclick="viewActivity()">View Activity Points</button>
+  <pre id="activityView"></pre>
+</div>
+<!-- ===== STUDENT UTILITIES (LOCKED) ===== -->
+<div id="studentUtilities" style="display:none;">
+
+  <!-- ASSIGNMENTS -->
+  <div class="card">
+    <h3>Assignments</h3>
+    <input id="asgTitle" placeholder="Assignment Title">
+    <input id="asgSubject" placeholder="Subject">
+    <input id="asgDeadline" type="date">
+    <button onclick="addAssignment()">Add Assignment</button>
+    <button onclick="viewAssignments()">View Assignments</button>
+    <pre id="assignmentView"></pre>
+  </div>
+
+  <!-- TIME ORGANIZER -->
+  <div class="card">
+    <h3>Time Organizer</h3>
+    <input id="taskTitle" placeholder="Task Name">
+    <input id="taskDate" type="date">
+    <input id="taskTime" type="time">
+    <button onclick="addTask()">Add Task</button>
+    <button onclick="viewTasks()">View Tasks</button>
+    <pre id="taskView"></pre>
+  </div>
+
+  <!-- PERSONAL DIARY -->
+  <div class="card">
+    <h3>Personal Diary</h3>
+    <select id="diaryMood">
+      <option value="">Select Mood</option>
+      <option value="Happy">😊 Happy</option>
+      <option value="Neutral">😐 Neutral</option>
+      <option value="Stressed">😔 Stressed</option>
+      <option value="Motivated">🔥 Motivated</option>
+    </select>
+    <textarea id="diaryText" placeholder="Write your thoughts..."></textarea>
+    <button onclick="saveDiary()">Save Diary</button>
+    <button onclick="viewDiary()">View Diary</button>
+    <pre id="diaryView"></pre>
+  </div>
+
+<!-- ===== SKILL MANAGER ===== -->
+<div class="card">
+  <h3>Skill Manager</h3>
+
+  <input id="skillInput" placeholder="Add a skill (e.g. C, HTML, Python)">
+  <button onclick="addSkill()">Add Skill</button>
+  <button onclick="viewSkills()">View Skills</button>
+
+  <div id="skillView"></div>
+</div>
+
+<!-- ===== INSTANT SOLUTION / RESEARCH ===== -->
+<div class="card">
+  <h3>Instant Solution & Research</h3>
+
+  <input id="researchQuery" placeholder="Ask any question or topic">
+  <button onclick="searchInstant()">Get Instant Solution</button>
+
+  <p style="font-size:13px;color:#475569;">
+    Uses Google AI / Search for fast and accurate answers.
+  </p>
+</div></div>
+
+
+
+
+
+
+
+<script src="js/campaxis.js"></script>
+
+</body>
+</html>
+
